@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>People For Animals Gurugram · Charitable Animal Hospital &amp; Gaushala | Sponsor a Rescued Animal</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Top Official Bar (Clean, exact branding requested by owner) -->
+  <div class="pfa-header-bg text-white text-xs sm:text-sm py-2.5 px-4 border-b border-emerald-950/30">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <span class="font-display font-extrabold tracking-tight text-sm sm:text-base">People For Animals Gurugram</span>
+        <span class="text-emerald-200 hidden sm:inline">· Charitable Animal Hospital &amp; Gaushala</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3 text-xs">
+        <a href="tel:+919818838628" class="font-bold text-amber-300 hover:text-amber-200 transition">
+          Rescue Helpline: +91 9818838628
+        </a>
+        <span class="text-emerald-400">|</span>
+        <a href="https://www.instagram.com/pfa_gurgaon" target="_blank" rel="noopener noreferrer" class="hover:underline text-emerald-100">
+          Instagram Handle - @pfa_gurgaon
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Main Navigation Bar -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <button type="button" onclick="switchTab('home')" class="flex items-center gap-2.5 sm:gap-3 text-left group focus:outline-none min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-[#0b4f38] flex items-center justify-center text-white font-display font-extrabold text-base sm:text-lg shadow-sm group-hover:scale-105 transition shrink-0">
+          PFA
+        </div>
+        <div class="min-w-0">
+          <span class="font-display font-extrabold text-sm sm:text-lg text-stone-900 block leading-tight truncate">People For Animals Gurugram</span>
+          <span class="text-[11px] sm:text-xs text-emerald-800 font-semibold block truncate">Charitable Animal Hospital &amp; Gaushala</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden xl:flex items-center gap-1 bg-stone-100 p-1.5 rounded-2xl border border-stone-200/80" aria-label="Primary Navigation">
+        <button type="button" id="navBtn-home" onclick="switchTab('home')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-white text-emerald-950 shadow-sm">
+          Sponsor an Animal
+        </button>
+        <button type="button" id="navBtn-volunteer" onclick="switchTab('volunteer')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition text-stone-600 hover:text-stone-900">
+          Volunteer With Us
+        </button>
+        <button type="button" id="navBtn-about" onclick="switchTab('about')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition text-stone-600 hover:text-stone-900">
+          About PFA Gurugram
+        </button>
+        <button type="button" id="navBtn-visit" onclick="switchTab('visit')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition text-stone-600 hover:text-stone-900">
+          Visit Us
+        </button>
+        <button type="button" id="navBtn-sponsorships" onclick="switchTab('sponsorships')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition text-stone-600 hover:text-stone-900 flex items-center gap-1.5">
+          <span>My Sponsorships</span>
+          <span id="badgeSponsoredCount" class="px-1.5 py-0.5 text-[11px] rounded-full bg-amber-100 text-amber-900 font-bold">0</span>
+        </button>
+        <button type="button" id="navBtn-admin" onclick="switchTab('admin')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition text-stone-600 hover:text-stone-900">
+          ⚙️ Admin
+        </button>
+      </nav>
+
+      <!-- Right Action: 24x7 Veterinary Clinic (No Request Callback, No 24x7 SOS) -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="switchTab('visit')" class="px-3 sm:px-4 py-2 rounded-xl bg-[#0b4f38] hover:bg-emerald-900 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+          <span>🏥 24×7 Veterinary Clinic</span>
+        </button>
+        <!-- Mobile Menu Toggle -->
+        <button type="button" onclick="toggleMobileNav()" class="xl:hidden p-2.5 rounded-xl border border-stone-200 text-stone-700 hover:bg-stone-100" aria-label="Toggle Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile / Tablet Navigation Drawer -->
+    <div id="mobileNavDrawer" class="hidden xl:hidden border-t border-stone-200 bg-white px-4 py-3 space-y-1.5">
+      <button type="button" onclick="switchTab('home'); toggleMobileNav(false)" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-800 hover:bg-emerald-50">
+        🐾 Sponsor an Animal
+      </button>
+      <button type="button" onclick="switchTab('volunteer'); toggleMobileNav(false)" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-800 hover:bg-emerald-50">
+        🤝 Volunteer With Us
+      </button>
+      <button type="button" onclick="switchTab('about'); toggleMobileNav(false)" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-800 hover:bg-emerald-50">
+        🏥 About PFA Gurugram
+      </button>
+      <button type="button" onclick="switchTab('visit'); toggleMobileNav(false)" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-800 hover:bg-emerald-50">
+        📍 Visit Us (Google Maps &amp; Clinic Info)
+      </button>
+      <button type="button" onclick="switchTab('sponsorships'); toggleMobileNav(false)" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-semibold text-stone-800 hover:bg-emerald-50 flex items-center justify-between">
+        <span>💛 My Sponsorships</span>
+        <span id="mobileSponsoredCount" class="px-2 py-0.5 text-xs rounded-full bg-amber-100 text-amber-900 font-bold">0</span>
+      </button>
+      <button type="button" onclick="switchTab('admin'); toggleMobileNav(false)" class="w-full text-left px-3.5 py-2.5 rounded-xl text-sm font-bold text-amber-950 bg-amber-50 hover:bg-amber-100 border border-amber-200">
+        ⚙️ Admin Portal
+      </button>
+    </div>
+  </header>
+
+  <main class="flex-1">
+
+    <!-- ==================== TAB 1: HOME — SPONSOR AN ANIMAL ==================== -->
+    <section id="tabView-home" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+      <!-- Instagram Rescue Stories Bar (@pfa_gurgaon) -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-stone-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-stone-500">
+            INSTAGRAM RESCUE STORIES (<a href="https://www.instagram.com/pfa_gurgaon" target="_blank" rel="noopener noreferrer" class="text-[#0b4f38] underline hover:text-emerald-700">@pfa_gurgaon</a>) — Tap a resident to view &amp; sponsor
+          </span>
+          <a href="#companionsGridSection" class="text-xs font-bold text-[#0b4f38] hover:underline">
+            Jump to All <span id="homeStoryAllCount">10</span> Animals ↓
+          </a>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <button type="button" onclick="openSponsorModal('shakti')" class="flex items-center gap-2.5 p-2 rounded-xl border border-stone-200 hover:border-emerald-600 hover:bg-emerald-50/40 transition text-left">
+            <div class="story-ring rounded-lg shrink-0">
+              <img src="assets/images/shakti.jpg" alt="Shakti" class="w-11 h-11 rounded-md object-cover max-w-full" />
+            </div>
+            <div class="min-w-0">
+              <div class="font-bold text-xs sm:text-sm text-stone-900 truncate">Shakti</div>
+              <div class="text-[11px] text-stone-500 truncate">Bowtie</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="openSponsorModal('barfi')" class="flex items-center gap-2.5 p-2 rounded-xl border border-stone-200 hover:border-emerald-600 hover:bg-emerald-50/40 transition text-left">
+            <div class="story-ring rounded-lg shrink-0">
+              <img src="assets/images/barfi.jpg" alt="Barfi" class="w-11 h-11 rounded-md object-cover max-w-full" />
+            </div>
+            <div class="min-w-0">
+              <div class="font-bold text-xs sm:text-sm text-stone-900 truncate">Barfi</div>
+              <div class="text-[11px] text-stone-500 truncate">Blind · Gentle</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="openSponsorModal('bhola')" class="flex items-center gap-2.5 p-2 rounded-xl border border-stone-200 hover:border-emerald-600 hover:bg-emerald-50/40 transition text-left">
+            <div class="story-ring rounded-lg shrink-0">
+              <img src="assets/images/bhola.jpg" alt="Bhola" class="w-11 h-11 rounded-md object-cover max-w-full" />
+            </div>
+            <div class="min-w-0">
+              <div class="font-bold text-xs sm:text-sm text-stone-900 truncate">Bhola</div>
+              <div class="text-[11px] text-stone-500 truncate">Blind Senior</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="openSponsorModal('kaju')" class="flex items-center gap-2.5 p-2 rounded-xl border border-stone-200 hover:border-emerald-600 hover:bg-emerald-50/40 transition text-left">
+            <div class="story-ring rounded-lg shrink-0">
+              <img src="assets/images/kaju.jpg" alt="Kaju" class="w-11 h-11 rounded-md object-cover max-w-full" />
+            </div>
+            <div class="min-w-0">
+              <div class="font-bold text-xs sm:text-sm text-stone-900 truncate">Kaju</div>
+              <div class="text-[11px] text-stone-500 truncate">Cattery</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="openSponsorModal('gudiya')" class="flex items-center gap-2.5 p-2 rounded-xl border border-stone-200 hover:border-emerald-600 hover:bg-emerald-50/40 transition text-left">
+            <div class="story-ring rounded-lg shrink-0">
+              <img src="assets/images/gudiya.jpg" alt="Gudiya" class="w-11 h-11 rounded-md object-cover max-w-full" />
+            </div>
+            <div class="min-w-0">
+              <div class="font-bold text-xs sm:text-sm text-stone-900 truncate">Gudiya</div>
+              <div class="text-[11px] text-stone-500 truncate">Playtime</div>
+            </div>
+          </button>
+
+          <button type="button" onclick="openSponsorModal('nandini')" class="flex items-center gap-2.5 p-2 rounded-xl border border-stone-200 hover:border-emerald-600 hover:bg-emerald-50/40 transition text-left">
+            <div class="story-ring rounded-lg shrink-0">
+              <img src="assets/images/nandini.jpg" alt="Nandini" class="w-11 h-11 rounded-md object-cover max-w-full" />
+            </div>
+            <div class="min-w-0">
+              <div class="font-bold text-xs sm:text-sm text-stone-900 truncate">Nandini</div>
+              <div class="text-[11px] text-stone-500 truncate">Blind · Gaushala</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Call-To-Action & Why Sponsor Section -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-stone-200 shadow-sm space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-7 space-y-4">
+            <h1 class="font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl text-stone-900 tracking-tight leading-[1.12]">
+              Sponsor a Disabled &amp; Needy Street Animal with <span class="text-[#0b4f38]">People For Animals Gurugram</span>
+            </h1>
+
+            <div class="bg-emerald-50/80 border border-emerald-200/80 rounded-2xl p-4 sm:p-5 space-y-2">
+              <h2 class="font-display font-bold text-base sm:text-lg text-[#0b4f38]">
+                Why Should You Sponsor a Rescued Animal?
+              </h2>
+              <p class="text-stone-700 text-xs sm:text-sm leading-relaxed">
+                Many of the street dogs, cats, and cows brought to People For Animals Gurugram are blind, senior, or recovering from severe road trauma and cannot survive on the streets again. Even if you cannot bring a pet home, becoming a <strong>Virtual Parent</strong> directly funds their daily nutritious meals, specialized medicines, physiotherapy, and safe lifelong care at our Charitable Animal Hospital &amp; Gaushala—giving a vulnerable soul dignity, comfort, and a second chance at life.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <a href="#companionsGridSection" class="px-6 py-3 rounded-xl bg-[#0b4f38] hover:bg-emerald-900 text-white font-bold text-sm shadow-md transition">
+                Become a Virtual Parent Today ↓
+              </a>
+              <button type="button" onclick="switchTab('volunteer')" class="px-5 py-3 rounded-xl bg-white hover:bg-stone-50 text-stone-900 border-2 border-stone-300 font-bold text-sm transition">
+                Volunteer With Us
+              </button>
+            </div>
+          </div>
+
+          <!-- Crisp, Bright High-Res Hero Image (No cropped faces, no volunteering black bar) -->
+          <div class="lg:col-span-5">
+            <div class="rounded-2xl overflow-hidden border border-stone-200 shadow-md bg-stone-100 aspect-[16/10] lg:aspect-[4/3]">
+              <img src="assets/images/hero-dog.jpg" alt="Rescued Indian street dog smiling in sunlit hospital garden" class="w-full h-full object-cover max-w-full" />
+            </div>
+          </div>
+        </div>
+
+        <!-- 3 Accurate Impact Cards (Corrected per owner's instructions) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2 border-t border-stone-100">
+          <div class="bg-stone-50 rounded-2xl p-4 sm:p-5 border border-stone-200">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-stone-900">400+</div>
+            <div class="text-xs sm:text-sm font-bold text-stone-800 mt-1">Resident Animals</div>
+            <div class="text-xs text-stone-500">Receiving treatment and care</div>
+          </div>
+          <div class="bg-stone-50 rounded-2xl p-4 sm:p-5 border border-stone-200">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-stone-900">24×7</div>
+            <div class="text-xs sm:text-sm font-bold text-stone-800 mt-1">Veterinary Clinic</div>
+            <div class="text-xs text-stone-500">Round-the-clock medical treatment</div>
+          </div>
+          <div class="bg-stone-50 rounded-2xl p-4 sm:p-5 border border-stone-200">
+            <div class="font-display font-extrabold text-2xl sm:text-3xl text-[#0b4f38]">80G</div>
+            <div class="text-xs sm:text-sm font-bold text-stone-800 mt-1">Tax Exemption Benefit</div>
+            <div class="text-xs text-stone-500">Available via our official Milaap sponsorship link</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Contribution Progress Chart & Auto-Scrolling Supporter Wall -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-[#0b4f38] text-[11px] font-extrabold uppercase tracking-wider">Transparent Community Impact</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-stone-900 mt-1">
+              Live Sponsorship Progress &amp; Supporter Wall
+            </h2>
+            <p class="text-xs sm:text-sm text-stone-600 mt-0.5">
+              Combines direct website virtual sponsorships with verified Milaap campaign contributions (auto-refreshed every 5 hours).
+            </p>
+          </div>
+          <div class="text-xs text-stone-500 bg-stone-50 px-3.5 py-2 rounded-xl border border-stone-200 shrink-0">
+            <div class="font-bold text-stone-700" id="milaapSyncStatusText">Milaap Sync: Ready</div>
+            <div class="text-[11px]" id="milaapNextSyncText">Auto-updates every 5 hours</div>
+          </div>
+        </div>
+
+        <!-- Pictorial Representation: SVG Donut Progress Ring + Breakdown Bars -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center bg-gradient-to-br from-emerald-50/70 via-white to-amber-50/50 rounded-2xl p-5 sm:p-6 border border-emerald-200/70">
+          <!-- Donut Ring -->
+          <div class="lg:col-span-4 flex items-center justify-center gap-5">
+            <div class="relative w-36 h-36 shrink-0">
+              <svg class="w-full h-full" viewBox="0 0 120 120" aria-label="Contribution progress chart">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#e5e7eb" stroke-width="12" />
+                <circle id="fundingDonutCircle" class="progress-ring-circle" cx="60" cy="60" r="50" fill="none" stroke="#0b4f38" stroke-width="12" stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <span id="fundingPctText" class="font-display font-extrabold text-2xl text-[#0b4f38]">0%</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-stone-500">Funded</span>
+              </div>
+            </div>
+            <div class="space-y-1">
+              <div class="text-xs font-bold uppercase text-stone-500">Current Contribution</div>
+              <div id="fundingCurrentTotal" class="font-display font-extrabold text-2xl sm:text-3xl text-stone-900">Rs 0</div>
+              <div class="text-xs text-stone-600">of <strong id="fundingGoalTotal" class="text-[#0b4f38]">Rs 1,00,000</strong> goal</div>
+              <div class="text-xs font-semibold text-amber-800 pt-0.5">💛 <span id="fundingSupporterCount">0</span> Supporters</div>
+            </div>
+          </div>
+
+          <!-- Linear Pictorial Breakdown -->
+          <div class="lg:col-span-8 space-y-4">
+            <div class="space-y-1.5">
+              <div class="flex justify-between text-xs font-bold">
+                <span class="text-stone-700">Overall Campaign Funding Progress</span>
+                <span id="fundingRemainingText" class="text-[#0b4f38]">Rs 1,00,000 needed to reach target</span>
+              </div>
+              <div class="w-full h-3.5 rounded-full bg-stone-200 overflow-hidden">
+                <div id="fundingLinearBar" class="h-full bg-gradient-to-r from-[#0b4f38] via-emerald-500 to-amber-500 rounded-full transition-all duration-700" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+              <div class="bg-white rounded-xl p-3 border border-stone-200">
+                <div class="text-stone-500 font-semibold">Website Virtual Parents</div>
+                <div id="breakdownWebsiteAmt" class="font-display font-extrabold text-base text-[#0b4f38] mt-0.5">Rs 0</div>
+                <div id="breakdownWebsiteCount" class="text-[11px] text-stone-500">0 sponsorships</div>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-stone-200">
+                <div class="text-stone-500 font-semibold">Milaap Campaign Raised</div>
+                <div id="breakdownMilaapAmt" class="font-display font-extrabold text-base text-amber-700 mt-0.5">Rs 0</div>
+                <div id="breakdownMilaapCount" class="text-[11px] text-stone-500">0 Milaap supporters</div>
+              </div>
+              <div class="bg-white rounded-xl p-3 border border-stone-200">
+                <div class="text-stone-500 font-semibold">Monthly Animal Care Need</div>
+                <div id="breakdownMonthlyNeed" class="font-display font-extrabold text-base text-stone-900 mt-0.5">Rs 32,000/mo</div>
+                <div class="text-[11px] text-stone-500">Across active residents</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Auto-Scrolling Donor Ticker / Wall -->
+        <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-display font-bold text-base sm:text-lg text-stone-900">
+              💛 Recent Donors &amp; Messages of Hope
+            </h3>
+            <button type="button" id="toggleMarqueeBtn" onclick="toggleDonorMarquee()" class="px-3 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold transition">
+              ⏸ Pause Scroll
+            </button>
+          </div>
+
+          <div id="donorMarqueeViewport" class="donor-marquee-viewport py-1">
+            <div id="donorMarqueeTrack" class="donor-marquee-track"></div>
+          </div>
+          <div id="donorEmptyBanner" class="hidden bg-stone-50 border border-dashed border-stone-300 rounded-2xl p-6 text-center text-xs sm:text-sm text-stone-600">
+            Be the first Virtual Parent to appear on our Supporter Wall! Sponsor any animal below and leave a loving message.
+          </div>
+        </div>
+      </div>
+
+      <!-- Meet Your Future Companion — Full Interactive Animals Directory -->
+      <div id="companionsGridSection" class="space-y-6 pt-2">
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-5">
+          <div class="space-y-1.5 max-w-3xl">
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-stone-900">
+              Meet Your Future Companion
+            </h2>
+            <p class="text-xs sm:text-sm text-stone-600 leading-relaxed">
+              Every animal at People For Animals Gurugram has survived hardship and received full veterinary rehabilitation. <strong class="text-stone-900">Your monthly or annual sponsorship can help us give them continued care.</strong>
+            </p>
+          </div>
+
+          <!-- Clean Filter Pills + Search -->
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-2 border-t border-stone-100">
+            <div id="speciesPillsContainer" class="flex items-center gap-2 overflow-x-auto pb-1 custom-scrollbar" role="tablist"></div>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <div class="relative flex-1 sm:w-64">
+                <input
+                  type="text"
+                  id="residentSearchInput"
+                  oninput="filterResidents()"
+                  placeholder="Search Shakti, Barfi, blind, Sohna..."
+                  class="w-full pl-9 pr-4 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700"
+                />
+                <svg class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                </svg>
+              </div>
+              <select id="careCategorySelect" onchange="filterResidents()" aria-label="Filter by condition" class="px-3 py-2 rounded-xl border border-stone-300 text-sm bg-white text-stone-700 focus:outline-none focus:ring-2 focus:ring-emerald-700">
+                <option value="all">All Care Needs</option>
+                <option value="disability">Blind &amp; Disabled Care</option>
+                <option value="trauma">Trauma &amp; Medical Recovery</option>
+                <option value="ongoing">Ongoing Hospital &amp; Gaushala Care</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animal Cards Grid -->
+        <div id="residentsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
+        <div id="residentsEmptyBox" class="hidden bg-white rounded-3xl p-10 text-center border border-stone-200 max-w-lg mx-auto space-y-3">
+          <div class="text-3xl">🐾</div>
+          <h3 class="font-display font-bold text-lg text-stone-900">No animals match your filter</h3>
+          <button type="button" onclick="resetResidentFilters()" class="px-4 py-2 rounded-xl bg-[#0b4f38] text-white text-xs font-bold">
+            Show All Animals
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: VOLUNTEER WITH US ==================== -->
+    <section id="tabView-volunteer" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-stone-200 shadow-sm space-y-8">
+        <div class="space-y-2 max-w-3xl">
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-[#0b4f38] text-xs font-bold uppercase tracking-wider">Join Our Compassion Community</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-stone-900">Volunteer With People For Animals Gurugram</h2>
+          <p class="text-xs sm:text-sm sm:text-base text-stone-600 leading-relaxed">
+            Our animals thrive on human warmth, patience, and gentle attention. Whether you can join us on Sunday mornings or contribute remotely with photography and awareness, your time makes an unforgettable difference in their healing journey.
+          </p>
+        </div>
+
+        <!-- Photo Showcase -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl overflow-hidden border border-stone-200 aspect-[4/3] bg-stone-100">
+            <img src="assets/images/campus-gaushala.jpg" alt="Volunteers caring for Gaushala cows" class="w-full h-full object-cover max-w-full" />
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-stone-200 aspect-[4/3] bg-stone-100">
+            <img src="assets/images/ginnie.jpg" alt="Paddock walking with rescued dogs" class="w-full h-full object-cover max-w-full" />
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-stone-200 aspect-[4/3] bg-stone-100">
+            <img src="assets/images/gudiya.jpg" alt="Feline Haven playtime" class="w-full h-full object-cover max-w-full" />
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-stone-200 aspect-[4/3] bg-stone-100">
+            <img src="assets/images/hero-dog.jpg" alt="Happy rescued indie in sunlit courtyard" class="w-full h-full object-cover max-w-full" />
+          </div>
+        </div>
+
+        <!-- 10 Clear Ways Volunteers Can Help -->
+        <div class="space-y-4">
+          <h3 class="font-display font-extrabold text-xl text-stone-900">10 Ways You Can Volunteer at People For Animals Gurugram</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm text-stone-700">
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex gap-3">
+              <span class="font-extrabold text-[#0b4f38]">01.</span>
+              <div><strong>Sunday Dog Walking (10:00 AM – 1:00 PM):</strong> Take recovering dogs for gentle leash walks and exercise in our open paddocks.</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex gap-3">
+              <span class="font-extrabold text-[#0b4f38]">02.</span>
+              <div><strong>Socializing Blind &amp; Shy Dogs:</strong> Spend calm, patient time sitting with visually impaired and trauma-survivor dogs like Barfi and Bhola to rebuild their trust.</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex gap-3">
+              <span class="font-extrabold text-[#0b4f38]">03.</span>
+              <div><strong>Gaushala Feeding &amp; Seva:</strong> Help serve fresh green chari, jaggery treats, and gentle care to our 150+ rescued cows and calves.</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex gap-3">
+              <span class="font-extrabold text-[#0b4f38]">04.</span>
+              <div><strong>Feline Haven Enrichment:</strong> Play with, brush, and comfort orphaned and recovering cats in our sunlit cattery.</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex gap-3">
+              <span class="font-extrabold text-[#0b4f38]">05.</span>
+              <div><strong>Grooming &amp; Comfort Care:</strong> Assist caregivers with gentle brushing, towel baths for healed residents, and refreshing clean bedding.</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex gap-3">
+              <span class="font-extrabold text-[#0b4f38]">06.</span>
+              <div><strong>Photography &amp; Rescue Storytelling:</strong> Capture bright, high-resolution photos and short videos of our animals to help them find virtual parents.</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex gap-3">
+              <span class="font-extrabold text-[#0b4f38]">07.</span>
+              <div><strong>Sponsorship &amp; Fundraising Drives:</strong> Organize birthday, school, or office fundraisers to sponsor monthly nutrition and medicines.</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex gap-3">
+              <span class="font-extrabold text-[#0b4f38]">08.</span>
+              <div><strong>In-Kind Supply Collection:</strong> Coordinate donations of cotton bandages, newspapers, old blankets, dog food, and green fodder.</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex gap-3">
+              <span class="font-extrabold text-[#0b4f38]">09.</span>
+              <div><strong>Social Media &amp; Community Outreach:</strong> Share updates from <a href="https://www.instagram.com/pfa_gurgaon" target="_blank" rel="noopener noreferrer" class="text-[#0b4f38] font-bold underline">@pfa_gurgaon</a> to spread awareness on humane street animal care.</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-stone-50 border border-stone-200 flex gap-3">
+              <span class="font-extrabold text-[#0b4f38]">10.</span>
+              <div><strong>Student Internships &amp; Awareness Camps:</strong> Partner with your college or RWA to host sterilization, anti-rabies, and compassion workshops.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="text-xs sm:text-sm text-emerald-950">
+            <strong>Ready to visit and volunteer?</strong> Sunday Dog Walking runs <strong>10:00 AM – 1:00 PM</strong>, and hospital visiting hours are <strong>10:00 AM – 4:30 PM (Daily)</strong>.
+          </div>
+          <button type="button" onclick="switchTab('visit')" class="px-5 py-2.5 rounded-xl bg-[#0b4f38] hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold shrink-0 transition">
+            View Map &amp; Directions →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: ABOUT PFA GURUGRAM (4-ACRE CAMPUS, GALLERY, FACILITIES & SERVICES) ==================== -->
+    <section id="tabView-about" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 lg:p-10 border border-stone-200 shadow-sm space-y-8">
+        <div class="space-y-2 max-w-4xl">
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-[#0b4f38] text-xs font-bold uppercase tracking-wider">Charitable Animal Hospital &amp; Gaushala</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-stone-900">
+            Inside People For Animals Gurugram's 4-Acre Lifeline · Campus Infrastructure
+          </h2>
+          <p class="text-xs sm:text-sm sm:text-base text-stone-600 leading-relaxed">
+            People For Animals Gurugram is a dedicated charitable veterinary hospital and Gaushala located on Sadhrana-Bamripur Road near Budhera Chowk, Gurugram. Operating a 24×7 veterinary clinic, sterile surgical theatres, and specialized recovery wards across 4 peaceful acres, we treat, rehabilitate, and care for injured, blind, and abandoned street dogs, cows, calves, cats, and birds.
+          </p>
+        </div>
+
+        <!-- Picture Gallery -->
+        <div class="space-y-3">
+          <h3 class="font-display font-extrabold text-xl text-stone-900">Hospital &amp; Residents Picture Gallery</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5">
+            <div class="rounded-2xl overflow-hidden border border-stone-200 aspect-[4/3] bg-stone-100">
+              <img src="assets/images/campus-gaushala.jpg" alt="Gaushala and Cattle Sheds" class="w-full h-full object-cover max-w-full" />
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-stone-200 aspect-[4/3] bg-stone-100">
+              <img src="assets/images/shakti.jpg" alt="Shakti recovered trauma survivor" class="w-full h-full object-cover max-w-full" />
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-stone-200 aspect-[4/3] bg-stone-100">
+              <img src="assets/images/barfi.jpg" alt="Barfi gentle blind resident" class="w-full h-full object-cover max-w-full" />
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-stone-200 aspect-[4/3] bg-stone-100">
+              <img src="assets/images/bhola.jpg" alt="Bhola blind senior survivor" class="w-full h-full object-cover max-w-full" />
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-stone-200 aspect-[4/3] bg-stone-100">
+              <img src="assets/images/kaju.jpg" alt="Kaju in sunlit Feline Haven" class="w-full h-full object-cover max-w-full" />
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-stone-200 aspect-[4/3] bg-stone-100">
+              <img src="assets/images/gudiya.jpg" alt="Gudiya in Feline Haven" class="w-full h-full object-cover max-w-full" />
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-stone-200 aspect-[4/3] bg-stone-100">
+              <img src="assets/images/nandini.jpg" alt="Nandini blind cow in Gaushala" class="w-full h-full object-cover max-w-full" />
+            </div>
+            <div class="rounded-2xl overflow-hidden border border-stone-200 aspect-[4/3] bg-stone-100">
+              <img src="assets/images/madhuri.jpg" alt="Madhuri rescued white cow" class="w-full h-full object-cover max-w-full" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Facilities & Services (Below Picture Gallery as instructed) -->
+        <div class="space-y-4 pt-2 border-t border-stone-200">
+          <div>
+            <h3 class="font-display font-extrabold text-2xl text-stone-900">Facilities &amp; Services</h3>
+            <p class="text-xs sm:text-sm text-stone-600 mt-1">Our specialized hospital wards, veterinary services, and annual community programs:</p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
+              <div class="font-display font-bold text-base text-[#0b4f38]">🏥 24×7 Veterinary Clinic &amp; Trauma Hospital</div>
+              <p class="text-xs sm:text-sm text-stone-600">Sterile operating theatre (OT), digital X-ray, orthopedic &amp; wound care, and round-the-clock veterinary attention for critical trauma cases.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
+              <div class="font-display font-bold text-base text-[#0b4f38]">🩺 ICU &amp; Contagious Isolation Wards</div>
+              <p class="text-xs sm:text-sm text-stone-600">Dedicated bio-secure isolation wards for distemper, parvovirus, and intensive post-surgical monitoring.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
+              <div class="font-display font-bold text-base text-[#0b4f38]">🐄 The Gaushala &amp; Cattle Sheds</div>
+              <p class="text-xs sm:text-sm text-stone-600">Covered sheds for 150+ rescued, blind, and abandoned cows and calves with automatic water troughs and daily fresh green chari.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
+              <div class="font-display font-bold text-base text-[#0b4f38]">🐕 Indie Canine Rehabilitation Runs &amp; Blind Care Paddocks</div>
+              <p class="text-xs sm:text-sm text-stone-600">Quiet, safe open-air paddocks for senior, disabled, and blind dogs receiving physiotherapy, soft meals, and lifelong care.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
+              <div class="font-display font-bold text-base text-[#0b4f38]">🐈 Feline Haven &amp; Recovery Aviary</div>
+              <p class="text-xs sm:text-sm text-stone-600">Sunlit cattery with climbing perches for rescued cats and quiet recovery enclosures for injured wild birds.</p>
+            </div>
+            <div class="p-5 rounded-2xl bg-stone-50 border border-stone-200 space-y-1">
+              <div class="font-display font-bold text-base text-[#0b4f38]">💉 Sterilization &amp; Anti-Rabies Vaccination (1,200+ Annually)</div>
+              <p class="text-xs sm:text-sm text-stone-600">Humane Animal Birth Control (ABC) sterilizations and annual anti-rabies vaccination drives across Gurugram.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: VISIT US (EMBEDDED GOOGLE MAPS + ADDRESS + PHONE) ==================== -->
+    <section id="tabView-visit" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-6">
+        <div class="space-y-1.5">
+          <span class="px-3 py-1 rounded-full bg-emerald-100 text-[#0b4f38] text-xs font-bold uppercase tracking-wider">Hospital Location &amp; Timings</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-stone-900">Visit People For Animals Gurugram</h2>
+          <p class="text-xs sm:text-sm text-stone-600">
+            Find us on Sadhrana-Bamripur Road near Budhera Chowk, Gurugram. Our veterinary clinic operates 24×7.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Embedded Interactive Google Map -->
+          <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-stone-200 min-h-[340px] bg-stone-100">
+            <iframe
+              title="People For Animals Gurugram Location Map"
+              src="https://maps.google.com/maps?q=People+For+Animals+Sadhrana+Gurugram&t=&z=14&ie=UTF8&iwloc=&output=embed"
+              class="w-full h-full min-h-[340px] border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <!-- Address, Phone & Hours Card -->
+          <div class="lg:col-span-5 bg-stone-900 text-white rounded-2xl p-6 flex flex-col justify-between space-y-5">
+            <div class="space-y-4">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">People For Animals Gurugram</div>
+                <h3 class="font-display font-bold text-xl text-white mt-0.5">Charitable Animal Hospital &amp; Gaushala</h3>
+              </div>
+
+              <div class="space-y-3 text-xs sm:text-sm text-stone-200 border-t border-stone-800 pt-4">
+                <div>
+                  <div class="text-stone-400 text-[11px] uppercase font-bold">Address</div>
+                  <div class="font-medium mt-0.5">Sadhrana-Bamripur Road, near Budhera Chowk, Sadhrana, Gurugram, Haryana - 122505</div>
+                </div>
+                <div>
+                  <div class="text-stone-400 text-[11px] uppercase font-bold">Rescue Helpline &amp; Clinic Contact</div>
+                  <a href="tel:+919818838628" class="text-amber-300 font-bold text-base hover:underline block mt-0.5">+91 9818838628</a>
+                </div>
+                <div>
+                  <div class="text-stone-400 text-[11px] uppercase font-bold">Timings</div>
+                  <div class="mt-0.5 space-y-1">
+                    <div>🏥 <strong>Veterinary Clinic:</strong> Open 24×7</div>
+                    <div>🕙 <strong>General Visiting Hours:</strong> 10:00 AM – 4:30 PM (Daily)</div>
+                    <div>🐕 <strong>Volunteer Dog Walking:</strong> Sundays, 10:00 AM – 1:00 PM</div>
+                  </div>
+                </div>
+                <div>
+                  <div class="text-stone-400 text-[11px] uppercase font-bold">Instagram Handle</div>
+                  <a href="https://www.instagram.com/pfa_gurgaon" target="_blank" rel="noopener noreferrer" class="text-emerald-300 underline font-semibold">@pfa_gurgaon</a>
+                </div>
+              </div>
+            </div>
+
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=People+For+Animals+Sadhrana+Gurugram"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 font-extrabold text-xs sm:text-sm text-center transition"
+            >
+              🗺️ Open in Google Maps
+            </a>
+          </div>
+        </div>
+
+        <!-- Leave Your Contact Details / Callback Section -->
+        <div class="pt-6 border-t border-stone-200 space-y-4">
+          <div>
+            <h3 class="font-display font-extrabold text-xl text-stone-900">Leave Your Contact Details</h3>
+            <p class="text-xs sm:text-sm text-stone-600">Have a question about sponsoring an animal or visiting? Leave your details privately for our team (visible only inside the Admin Portal).</p>
+          </div>
+          <form id="visitCallbackForm" onsubmit="submitCallbackForm(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-sm">
+            <input type="text" id="cbName" required placeholder="Your Full Name *" class="px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+            <input type="tel" id="cbPhone" required placeholder="Phone / WhatsApp Number *" class="px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+            <input type="email" id="cbEmail" required placeholder="Email Address *" class="px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+            <input type="text" id="cbCity" placeholder="City / Sector (e.g., Gurugram)" class="px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+            <textarea id="cbNotes" rows="2" placeholder="Your message or preferred time to connect..." class="sm:col-span-2 px-3.5 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-emerald-700"></textarea>
+            <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3">
+              <div id="cbConfirmBanner" class="hidden text-xs font-semibold text-emerald-800 bg-emerald-50 border border-emerald-200 px-3 py-2 rounded-xl"></div>
+              <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#0b4f38] hover:bg-emerald-900 text-white font-bold text-xs sm:text-sm shadow-sm transition ml-auto">
+                Submit Details
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: MY SPONSORSHIPS & THANK-YOU MESSAGES ==================== -->
+    <section id="tabView-sponsorships" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+      <div class="pfa-header-bg rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <span class="px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-wider">Virtual Parenting Hub</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Your Sponsorships</h2>
+          <p class="text-emerald-100 text-xs sm:text-sm">
+            Thank you for standing beside our disabled and recovering street animals. View your sponsorships and heartfelt thank-you messages from People For Animals Gurugram below.
+          </p>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20 min-w-[200px]">
+          <div class="text-xs text-emerald-200">Total Sponsored Care</div>
+          <div id="mySanctuaryTotalRs" class="font-display font-extrabold text-2xl sm:text-3xl mt-0.5">Rs 0</div>
+        </div>
+      </div>
+
+      <!-- Heartfelt Thank-You Message Display -->
+      <div id="thankYouMessageWrapper" class="hidden thankyou-card rounded-3xl p-6 sm:p-10 text-center space-y-4 shadow-sm">
+        <div id="thankYouMessageBox"></div>
+      </div>
+
+      <div id="mySponsorshipsList" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
+
+      <div id="mySponsorshipsEmpty" class="bg-white rounded-3xl p-8 sm:p-12 text-center border border-stone-200 max-w-2xl mx-auto space-y-4">
+        <div class="text-4xl">💛</div>
+        <h3 class="font-display font-bold text-xl text-stone-900">You Haven't Become a Virtual Parent Yet</h3>
+        <p class="text-xs sm:text-sm text-stone-600 max-w-lg mx-auto">
+          Choose a rescued animal to support their daily, monthly, or annual care via our official Milaap sponsorship link (with 80G tax exemption benefit).
+        </p>
+        <button type="button" onclick="switchTab('home')" class="px-6 py-2.5 rounded-xl bg-[#0b4f38] hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold transition">
+          Meet Our Animals
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: ADMIN PORTAL (PASSWORD PROTECTED & GLOBALLY SYNCED) ==================== -->
+    <section id="tabView-admin" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
+
+      <!-- Admin Password Login Gate -->
+      <div id="adminLoginGate" class="max-w-md mx-auto bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-lg space-y-5">
+        <div class="text-center space-y-2">
+          <div class="w-14 h-14 rounded-2xl bg-[#0b4f38] text-white flex items-center justify-center text-2xl mx-auto shadow-sm">
+            🔐
+          </div>
+          <span class="inline-block px-3 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold uppercase tracking-wider">
+            Protected Admin Access
+          </span>
+          <h2 class="font-display font-extrabold text-2xl text-stone-900">PFA Gurugram Admin Login</h2>
+          <p class="text-xs sm:text-sm text-stone-500">
+            Enter your admin password to add/update animals, configure the Milaap payment link &amp; QRs, or download payment receipts and sponsor follow-up sheets.
+          </p>
+        </div>
+
+        <form id="adminPasswordForm" onsubmit="handleAdminPasswordSubmit(event)" class="space-y-4">
+          <div>
+            <label for="adminLoginPassword" class="block text-xs font-bold uppercase text-stone-600 mb-1">Admin Password *</label>
+            <input type="password" id="adminLoginPassword" required placeholder="Enter admin password" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+          </div>
+          <div id="adminLoginError" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl p-2.5"></div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-[#0b4f38] hover:bg-emerald-900 text-white font-bold text-sm shadow-sm transition">
+            🔓 Unlock Admin Portal
+          </button>
+          <div class="text-center">
+            <button type="button" onclick="openForgotPasswordView()" class="text-xs font-bold text-[#0b4f38] hover:underline">
+              Forgot Password? Reset via Email / Phone OTP
+            </button>
+          </div>
+          <div class="bg-stone-50 border border-stone-200 rounded-xl p-3 text-[11px] text-stone-600 space-y-1">
+            <div><strong>Default Password:</strong> <code class="font-mono font-bold text-stone-900">pfa@sadhrana2026</code></div>
+            <div>Configure your Recovery Email / Phone inside Admin Settings to use OTP password reset.</div>
+          </div>
+        </form>
+
+        <!-- Forgot Password & 5-Minute OTP Reset Flow (Admin Login Only) -->
+        <div id="adminForgotPasswordBox" class="hidden space-y-4">
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 text-xs text-amber-950 space-y-1">
+            <div class="font-bold">🔑 Admin Password Recovery (5-Min OTP)</div>
+            <p class="text-[11px] text-amber-900">Select your registered recovery email or phone number to receive a 6-digit OTP valid for 5 minutes.</p>
+          </div>
+
+          <div id="forgotStep1Request" class="space-y-3">
+            <div id="recoveryChannelOptions" class="space-y-2 text-xs"></div>
+            <div id="forgotRequestError" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl p-2.5"></div>
+            <button type="button" id="sendRecoveryOtpBtn" onclick="sendAdminRecoveryOtp()" class="w-full py-3 rounded-xl bg-[#0b4f38] hover:bg-emerald-900 text-white font-bold text-sm shadow-sm transition">
+              📲 Send 6-Digit OTP
+            </button>
+          </div>
+
+          <form id="forgotStep2Verify" onsubmit="verifyOtpAndResetPassword(event)" class="hidden space-y-3.5">
+            <div id="otpDeliveryNotice" class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-xs text-emerald-950 space-y-1.5"></div>
+
+            <div class="flex items-center justify-between text-xs bg-stone-50 px-3 py-2 rounded-xl border border-stone-200">
+              <span class="font-semibold text-stone-600">OTP Validity:</span>
+              <span id="otpCountdownTimer" class="font-mono font-extrabold text-[#0b4f38]">05:00</span>
+            </div>
+
+            <div>
+              <label for="forgotOtpInput" class="block text-xs font-bold uppercase text-stone-600 mb-1">Enter 6-Digit OTP *</label>
+              <input type="text" id="forgotOtpInput" inputmode="numeric" maxlength="6" required placeholder="e.g., 482910" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-center font-mono text-lg tracking-widest font-bold focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+            </div>
+            <div>
+              <label for="forgotNewPwdInput" class="block text-xs font-bold uppercase text-stone-600 mb-1">New Admin Password (min 6 chars) *</label>
+              <input type="password" id="forgotNewPwdInput" required minlength="6" placeholder="Enter new password" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+            </div>
+            <div>
+              <label for="forgotConfirmPwdInput" class="block text-xs font-bold uppercase text-stone-600 mb-1">Confirm New Password *</label>
+              <input type="password" id="forgotConfirmPwdInput" required minlength="6" placeholder="Re-enter new password" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+            </div>
+
+            <div id="forgotVerifyError" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl p-2.5"></div>
+
+            <button type="submit" id="confirmOtpResetBtn" class="w-full py-3 rounded-xl bg-[#0b4f38] hover:bg-emerald-900 text-white font-bold text-sm shadow-sm transition">
+              ✅ Verify OTP, Reset Password &amp; Login
+            </button>
+
+            <div class="flex items-center justify-between text-xs pt-1">
+              <button type="button" onclick="sendAdminRecoveryOtp()" class="text-[#0b4f38] hover:underline font-bold">
+                🔄 Resend OTP
+              </button>
+              <button type="button" onclick="backToAdminLogin()" class="text-stone-500 hover:text-stone-800 font-semibold">
+                ← Back to Login
+              </button>
+            </div>
+          </form>
+
+          <div id="forgotStep1BackWrap" class="text-center pt-1">
+            <button type="button" onclick="backToAdminLogin()" class="text-xs font-semibold text-stone-500 hover:text-stone-800">
+              ← Back to Password Login
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unlocked Admin Dashboard -->
+      <div id="adminDashboardContent" class="hidden space-y-8">
+        <div class="bg-gradient-to-r from-stone-900 to-[#0b4f38] rounded-3xl p-6 sm:p-8 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <span class="px-3 py-1 rounded-full bg-amber-400 text-stone-950 text-xs font-extrabold uppercase tracking-wider">PFA Gurugram Admin Console</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl">Manage Animals, Milaap Link, QRs &amp; Receipts</h2>
+            <p class="text-emerald-100 text-xs sm:text-sm max-w-2xl">
+              Every update syncs globally via Firebase Realtime Database so all visitors and admins on laptop or mobile immediately see the latest changes.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="bg-white/10 backdrop-blur-sm rounded-2xl px-4 py-3 border border-white/20 text-xs space-y-1">
+              <div>🐾 Total Animals: <strong id="adminTotalResidentsCount">10</strong></div>
+              <div>🧾 Receipts Logged: <strong id="adminTotalReceiptsCount">0</strong></div>
+              <div>☁️ Sync Status: <strong id="adminSyncStatusLabel">Checking...</strong></div>
+            </div>
+            <button type="button" onclick="lockAdminPortal()" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow transition">
+              🔒 Lock Admin
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Left: 1. Add New Animal Form -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-5">
+            <div>
+              <h3 class="font-display font-extrabold text-xl text-stone-900">1. Add a New Animal for Sponsorship</h3>
+              <p class="text-xs sm:text-sm text-stone-500">New animals appear immediately on the homepage with their story, disability/medical condition, and sponsorship details.</p>
+            </div>
+
+            <form id="adminAddAnimalForm" onsubmit="submitAdminNewAnimal(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="admName" class="block text-xs font-bold uppercase text-stone-600 mb-1">Animal Name *</label>
+                  <input type="text" id="admName" required placeholder="e.g., Sheru" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+                </div>
+                <div>
+                  <label for="admGender" class="block text-xs font-bold uppercase text-stone-600 mb-1">Gender *</label>
+                  <select id="admGender" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="admSpecies" class="block text-xs font-bold uppercase text-stone-600 mb-1">Category (For Filtering) *</label>
+                  <select id="admSpecies" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+                    <option value="DOG">Dogs</option>
+                    <option value="CAT">Cats</option>
+                    <option value="COW">Gaushala Cows</option>
+                    <option value="OTHER">Birds &amp; Others</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="admCareCategory" class="block text-xs font-bold uppercase text-stone-600 mb-1">Care Focus *</label>
+                  <select id="admCareCategory" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white">
+                    <option value="disability">Blind &amp; Disabled Care</option>
+                    <option value="trauma">Trauma &amp; Medical Recovery</option>
+                    <option value="ongoing">Ongoing Hospital &amp; Gaushala Care</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="admCondition" class="block text-xs font-bold uppercase text-stone-600 mb-1">Disability / Medical Condition *</label>
+                  <input type="text" id="admCondition" required placeholder="e.g., Disability - Blind / Spine Injury" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+                </div>
+                <div>
+                  <label for="admRescuedFrom" class="block text-xs font-bold uppercase text-stone-600 mb-1">Rescued From *</label>
+                  <input type="text" id="admRescuedFrom" required placeholder="e.g., Sector 56, Gurugram" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div>
+                  <label for="admDailyAmt" class="block text-xs font-bold uppercase text-stone-600 mb-1">Daily (Rs) *</label>
+                  <input type="number" id="admDailyAmt" required min="50" value="300" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+                </div>
+                <div>
+                  <label for="admMonthlyAmt" class="block text-xs font-bold uppercase text-stone-600 mb-1">Monthly (Rs) *</label>
+                  <input type="number" id="admMonthlyAmt" required min="500" value="3000" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+                </div>
+                <div>
+                  <label for="admAnnualAmt" class="block text-xs font-bold uppercase text-stone-600 mb-1">Annual (Rs) *</label>
+                  <input type="number" id="admAnnualAmt" required min="1000" value="36000" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+                </div>
+              </div>
+
+              <div>
+                <label for="admBreakdown" class="block text-xs font-bold uppercase text-stone-600 mb-1">Care Cost Breakdown (Must match Monthly/Daily) *</label>
+                <input type="text" id="admBreakdown" required placeholder="e.g., Nutrition Rs 1,500/mo, Treatment &amp; meds Rs 1,000/mo, Care &amp; hygiene Rs 500/mo" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm" />
+              </div>
+
+              <div>
+                <label for="admStory" class="block text-xs font-bold uppercase text-stone-600 mb-1">Animal's Story *</label>
+                <textarea id="admStory" required rows="3" placeholder="Share their rescue story, personality, and how sponsorship helps..." class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm"></textarea>
+              </div>
+
+              <div class="bg-stone-50 border-2 border-dashed border-stone-300 rounded-2xl p-4 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <label for="admPhotoInput" class="block text-xs font-bold uppercase text-stone-700">Upload Animal Photo *</label>
+                    <p class="text-[11px] text-stone-500">Clear, bright photo (JPG/PNG)</p>
+                  </div>
+                  <input type="file" id="admPhotoInput" accept="image/*" onchange="handleAdminAnimalPhotoUpload(event)" class="text-xs text-stone-700 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#0b4f38] file:text-white hover:file:bg-emerald-900 cursor-pointer" />
+                </div>
+                <div id="admPhotoPreviewBox" class="hidden flex items-center gap-4 pt-2">
+                  <img id="admPhotoPreviewImg" src="" alt="New animal preview" class="w-24 h-28 rounded-xl object-cover border border-stone-300 shadow-sm" />
+                  <div class="text-xs text-emerald-800 font-semibold">✅ Photo ready!</div>
+                </div>
+              </div>
+
+              <div class="flex justify-end">
+                <button type="submit" class="px-6 py-3 rounded-xl bg-[#0b4f38] hover:bg-emerald-900 text-white font-bold text-sm shadow-md transition">
+                  + Add Animal Globally
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Right: 2. Official Milaap Payment Link + Optional QRs + Password -->
+          <div class="lg:col-span-5 space-y-6">
+            <!-- Milaap Link & Optional QR Card -->
+            <div class="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm space-y-4">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold uppercase">Global Payment Settings</span>
+                <h3 class="font-display font-extrabold text-xl text-stone-900 mt-1">2. Milaap Payment Link &amp; QRs</h3>
+                <p class="text-xs text-stone-500 mt-0.5">
+                  Paste your official <strong>Milaap link</strong> so sponsors get 80G tax exemption directly from Milaap. You can also optionally upload Domestic/International QRs below.
+                </p>
+              </div>
+
+              <form onsubmit="saveAdminPaymentSettings(event)" class="space-y-3">
+                <div>
+                  <label for="admMilaapUrl" class="block text-xs font-bold uppercase text-stone-600 mb-1">Official Milaap Sponsorship Link (80G) *</label>
+                  <input type="url" id="admMilaapUrl" required placeholder="https://milaap.org/fundraisers/..." class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+                </div>
+                <div>
+                  <label for="admPaymentNote" class="block text-xs font-bold uppercase text-stone-600 mb-1">Payment Instructions</label>
+                  <input type="text" id="admPaymentNote" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+                </div>
+                <div class="flex items-center justify-between bg-stone-50 p-3 rounded-xl border border-stone-200">
+                  <span class="text-xs font-bold text-stone-700">Also show optional QR codes in modal?</span>
+                  <button type="button" id="toggleOptionalQrBtn" onclick="toggleOptionalQrDisplay()" class="px-3 py-1 rounded-lg bg-stone-200 text-stone-800 text-xs font-bold">
+                    Off (Milaap Only)
+                  </button>
+                </div>
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold text-xs shadow-sm transition">
+                  💾 Save Payment Link Globally
+                </button>
+              </form>
+
+              <!-- Milaap Live Stats Sync & Manual Sync Fallback -->
+              <div class="pt-3 border-t border-stone-200 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="text-xs font-bold text-[#0b4f38]">📊 Milaap Campaign Stats (Auto-Syncs Every 5h)</div>
+                  <button type="button" onclick="syncMilaapStats(true)" class="px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-[#0b4f38] text-[11px] font-bold">
+                    🔄 Sync Now
+                  </button>
+                </div>
+                <form onsubmit="saveAdminMilaapStats(event)" class="grid grid-cols-3 gap-2 text-xs">
+                  <div>
+                    <label for="admMilaapRaised" class="block text-[10px] font-bold uppercase text-stone-500 mb-0.5">Milaap Raised (Rs)</label>
+                    <input type="number" id="admMilaapRaised" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-xs" />
+                  </div>
+                  <div>
+                    <label for="admMilaapGoal" class="block text-[10px] font-bold uppercase text-stone-500 mb-0.5">Target Goal (Rs)</label>
+                    <input type="number" id="admMilaapGoal" min="1000" value="100000" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-xs" />
+                  </div>
+                  <div>
+                    <label for="admMilaapSupporters" class="block text-[10px] font-bold uppercase text-stone-500 mb-0.5">Supporters</label>
+                    <input type="number" id="admMilaapSupporters" min="0" value="0" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-xs" />
+                  </div>
+                  <button type="submit" class="col-span-3 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold transition">
+                    Save Milaap Figures Globally
+                  </button>
+                </form>
+              </div>
+
+              <!-- Optional QRs Manager -->
+              <div id="adminQrListContainer" class="space-y-2.5 pt-2 border-t border-stone-100"></div>
+            </div>
+
+            <!-- Recently Added Animals Manager -->
+            <div class="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm space-y-3">
+              <h3 class="font-display font-bold text-base text-stone-900">Admin-Added Animals</h3>
+              <div id="adminCustomAnimalsList" class="space-y-2.5 max-h-56 overflow-y-auto custom-scrollbar pr-1"></div>
+            </div>
+
+            <!-- 3. Change Admin Password, Forgot-Password Recovery & DB Reset -->
+            <div class="bg-white rounded-3xl p-6 border border-stone-200 shadow-sm space-y-4">
+              <h3 class="font-display font-extrabold text-lg text-stone-900">3. Admin Password &amp; Recovery Settings</h3>
+
+              <form onsubmit="saveAdminRecoverySettings(event)" class="space-y-2.5 bg-emerald-50/60 border border-emerald-200 rounded-2xl p-3.5">
+                <div class="text-xs font-bold text-[#0b4f38]">🔑 Forgot-Password Recovery Contact (Global)</div>
+                <p class="text-[11px] text-stone-600">Set the owner's email and/or phone number for 5-minute OTP password resets.</p>
+                <input type="email" id="admRecoveryEmail" placeholder="Owner Recovery Email (e.g., owner@pfagurugram.org)" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+                <input type="tel" id="admRecoveryPhone" placeholder="Owner Recovery Phone / WhatsApp (e.g., +91 9818838628)" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+                <details class="text-[11px] text-stone-600 pt-1">
+                  <summary class="cursor-pointer font-bold text-stone-700">Optional: Automated EmailJS Delivery Config</summary>
+                  <div class="space-y-1.5 pt-2">
+                    <input type="text" id="admEmailjsService" placeholder="EmailJS Service ID" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-xs bg-white" />
+                    <input type="text" id="admEmailjsTemplate" placeholder="EmailJS Template ID" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-xs bg-white" />
+                    <input type="text" id="admEmailjsPublicKey" placeholder="EmailJS Public Key" class="w-full px-2.5 py-1.5 rounded-lg border border-stone-300 text-xs bg-white" />
+                  </div>
+                </details>
+                <button type="submit" class="w-full py-2 rounded-xl bg-[#0b4f38] hover:bg-emerald-900 text-white text-xs font-bold transition">
+                  💾 Save Recovery Contact Globally
+                </button>
+              </form>
+
+              <form onsubmit="changeAdminPassword(event)" class="space-y-2.5 pt-2 border-t border-stone-100">
+                <div class="text-xs font-bold text-stone-800">Change Admin Password</div>
+                <input type="password" id="secCurrentPwd" required placeholder="Current password *" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+                <input type="password" id="secNewPwd" required minlength="6" placeholder="New password (min 6 chars) *" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs" />
+                <button type="submit" class="w-full py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-xs font-bold transition">
+                  Update Password Globally
+                </button>
+              </form>
+              <div class="pt-2 border-t border-stone-100">
+                <button type="button" onclick="confirmResetPasswordOnly()" class="w-full py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition">
+                  🔄 Reset Admin Password to Default
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Sponsorship Payment Receipts & Donor Follow-Up Log (Downloadable + Excel Export) -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#0b4f38] text-[11px] font-bold uppercase">Globally Synced via Firebase</span>
+              <h3 class="font-display font-extrabold text-xl text-stone-900 mt-1">4. Sponsorship Payment Receipts &amp; Sponsor Follow-Up List</h3>
+              <p class="text-xs sm:text-sm text-stone-500">Review donor details (Name, City, Email, Optional Phone) to share updates, view/download payment receipts, and export to Excel.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" onclick="exportSponsorsExcel()" class="px-4 py-2.5 rounded-xl bg-[#0b4f38] hover:bg-emerald-900 text-white text-xs font-bold shadow-sm transition">
+                📊 Export Sponsors to Excel (.xlsx)
+              </button>
+              <button type="button" onclick="syncFromServer()" class="px-3.5 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-800 text-xs font-bold transition">
+                🔄 Refresh
+              </button>
+              <button type="button" onclick="confirmDeleteAllReceipts()" class="px-3.5 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold transition">
+                🗑️ Delete All Receipts
+              </button>
+            </div>
+          </div>
+
+          <div id="adminReceiptsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[520px] overflow-y-auto custom-scrollbar pr-1"></div>
+        </div>
+
+        <!-- 5. Visitor Callback & Contact Queue (Admin Only — Starts Clean & Empty) -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-sm space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold uppercase">Private Callback Log</span>
+              <h3 class="font-display font-extrabold text-xl text-stone-900 mt-1">5. Visitor Callback &amp; Contact Requests</h3>
+              <p class="text-xs sm:text-sm text-stone-500">People who left their contact details on the Visit Us page. Export anytime to Excel.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <button type="button" onclick="exportCallbacksExcel()" class="px-4 py-2.5 rounded-xl bg-[#0b4f38] hover:bg-emerald-900 text-white text-xs font-bold shadow-sm transition">
+                📊 Export Callbacks to Excel (.xlsx)
+              </button>
+              <button type="button" onclick="confirmDeleteAllCallbacks()" class="px-3.5 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold transition">
+                🗑️ Delete All Callbacks
+              </button>
+            </div>
+          </div>
+          <div id="adminCallbacksContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4 max-h-[420px] overflow-y-auto custom-scrollbar pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL 1: BE VIRTUAL PARENT (MILAAP LINK + RECEIPT ATTACHMENT) ==================== -->
+  <div id="virtualSponsorModal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="sponsorModalTitle">
+    <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl border border-stone-200 my-8">
+      <div class="pfa-header-bg px-6 py-5 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[11px] uppercase tracking-wider font-bold text-emerald-200">People For Animals Gurugram</span>
+          <h3 id="sponsorModalTitle" class="font-display font-extrabold text-xl">Be Shakti's Virtual Parent</h3>
+        </div>
+        <button type="button" onclick="closeSponsorModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold">✕</button>
+      </div>
+
+      <form id="virtualSponsorForm" onsubmit="submitVirtualSponsorship(event)" class="p-6 space-y-5 max-h-[82vh] overflow-y-auto custom-scrollbar">
+        <input type="hidden" id="sponsorResidentId" value="shakti" />
+
+        <!-- Animal Summary (No species tag, highlights disability/medical condition) -->
+        <div id="sponsorResidentSummary" class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs text-emerald-950"></div>
+
+        <!-- Step 1: Choose Sponsorship Plan -->
+        <div>
+          <label class="block text-xs font-bold uppercase text-stone-600 mb-2">1. Choose Your Sponsorship Plan</label>
+          <div id="sponsorPlanButtons" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- Step 2: Official Milaap Sponsorship Payment Link + Attach Receipt -->
+        <div class="bg-stone-50 border border-stone-200 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-stone-700">2. Complete Sponsorship Payment</span>
+            <span id="sponsorPayAmountBadge" class="px-3 py-1 rounded-full bg-[#0b4f38] text-white text-xs font-extrabold">Rs 3,000</span>
+          </div>
+
+          <p id="modalPaymentNoteText" class="text-xs text-stone-600 leading-relaxed"></p>
+
+          <!-- Primary Milaap Payment Link CTA (Opens in new tab seamlessly; current page stays intact) -->
+          <a
+            id="modalMilaapPayLink"
+            href="https://m-lp.co/peoplefo-81?utm_medium=campaign_page_share&utm_source=copy"
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick="openMilaapPaymentTab(event)"
+            class="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-extrabold text-xs sm:text-sm shadow-md transition text-center"
+          >
+            💚 Click Here for Sponsorship Payment (Opens Milaap in New Tab · 80G Benefit) ↗
+          </a>
+          <div id="milaapReturnHint" class="hidden bg-emerald-50 border border-emerald-300 rounded-xl px-3.5 py-2.5 text-xs text-emerald-950 font-semibold flex items-center gap-2">
+            <span>✅</span>
+            <span>Milaap opened in a new tab. Once your payment is complete, simply return to this tab and attach your receipt below—your selection is saved!</span>
+          </div>
+
+          <!-- Optional QR Block (shown only if Admin enables it and uploads QRs) -->
+          <div id="modalOptionalQrSection" class="hidden pt-2 border-t border-stone-200 space-y-2.5">
+            <div class="text-[11px] font-bold text-stone-600">Or scan an uploaded QR code:</div>
+            <div id="modalQrSelectorTabs" class="flex flex-wrap gap-2"></div>
+            <div class="flex justify-center bg-white p-3 rounded-xl border border-stone-200">
+              <img id="modalSelectedQrImg" src="" alt="Payment QR" class="w-40 h-40 object-contain rounded-lg" />
+            </div>
+          </div>
+
+          <!-- Attach Payment Receipt -->
+          <div class="bg-emerald-50/70 border-2 border-dashed border-emerald-300 rounded-2xl p-3.5 space-y-2.5">
+            <div>
+              <label for="sponsorReceiptInput" class="block text-xs font-bold uppercase text-emerald-950">📎 Attach Payment Receipt (Screenshot / PDF) *</label>
+              <p class="text-[11px] text-stone-600 mt-0.5">Upload your payment confirmation screenshot or PDF so our team can record your sponsorship.</p>
+            </div>
+            <input
+              type="file"
+              id="sponsorReceiptInput"
+              accept="image/*,.pdf"
+              required
+              onchange="handleSponsorReceiptUpload(event)"
+              class="w-full text-xs text-stone-700 file:mr-2.5 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-[#0b4f38] file:text-white hover:file:bg-emerald-900 cursor-pointer"
+            />
+            <div id="sponsorReceiptPreviewBox" class="hidden flex items-center gap-3 bg-white p-2.5 rounded-xl border border-emerald-200">
+              <img id="sponsorReceiptPreviewImg" src="" alt="Receipt preview" class="hidden w-12 h-14 rounded-lg object-cover border border-stone-200 shrink-0" />
+              <span id="sponsorReceiptPdfIcon" class="hidden w-10 h-10 rounded-lg bg-red-100 text-red-700 flex items-center justify-center font-bold text-xs shrink-0">PDF</span>
+              <div class="min-w-0 flex-1">
+                <div id="sponsorReceiptFileName" class="font-bold text-xs text-stone-900 truncate">receipt.jpg</div>
+                <div class="text-[11px] text-emerald-700 font-semibold">✅ Receipt attached</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: Sponsor Details (Name, City, Email, Optional Phone, Blessing — No PAN) -->
+        <div class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold uppercase text-stone-600">3. Sponsor Details (So We Can Share Updates on Your Companion)</label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input type="text" id="sponsorDonorName" required placeholder="Your Full Name *" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+            <input type="text" id="sponsorDonorCity" required placeholder="Your City *" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+            <input type="email" id="sponsorDonorEmail" required placeholder="Email Address *" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+            <input type="tel" id="sponsorDonorPhone" placeholder="Phone / WhatsApp (Optional)" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+          </div>
+          <input type="text" id="sponsorDedication" placeholder="Blessing or Loving Message for Your Companion (Optional)" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-700" />
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-2 border-t border-stone-200">
+          <button type="button" onclick="closeSponsorModal()" class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs sm:text-sm font-bold">
+            Cancel
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#0b4f38] hover:bg-emerald-900 text-white text-xs sm:text-sm font-bold shadow-md">
+            Confirm Sponsorship
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: ADMIN RECEIPT VIEWER ==================== -->
+  <div id="receiptViewerModal" class="hidden fixed inset-0 z-50 bg-stone-950/75 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="receiptViewerTitle">
+    <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-stone-200 my-8">
+      <div class="pfa-header-bg px-6 py-4 text-white flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-bold uppercase text-emerald-200">Attached Payment Receipt</span>
+          <h3 id="receiptViewerTitle" class="font-display font-extrabold text-lg">Payment Receipt</h3>
+        </div>
+        <button type="button" onclick="closeReceiptViewerModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div id="receiptViewerMeta" class="text-xs text-stone-600 bg-stone-50 p-3 rounded-xl border border-stone-200"></div>
+        <div class="flex items-center justify-center bg-stone-100 rounded-2xl p-4 min-h-[260px] max-h-[60vh] overflow-auto">
+          <img id="receiptViewerImg" src="" alt="Payment receipt full view" class="hidden max-w-full max-h-[55vh] rounded-xl shadow" />
+          <div id="receiptViewerPdfNote" class="hidden text-center space-y-2 py-8">
+            <div class="text-4xl">📄</div>
+            <div class="text-sm font-bold text-stone-900">PDF Payment Receipt Attached</div>
+            <p class="text-xs text-stone-600">Click Download Receipt below to open or save the PDF file.</p>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2">
+          <button type="button" onclick="closeReceiptViewerModal()" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold">Close</button>
+          <button type="button" id="receiptViewerDownloadBtn" class="px-5 py-2 rounded-xl bg-[#0b4f38] hover:bg-emerald-900 text-white text-xs font-bold">⬇ Download Receipt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: ADMIN ACTION CONFIRMATION ==================== -->
+  <div id="adminConfirmModal" class="hidden fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="adminConfirmTitle">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-stone-200 space-y-4">
+      <div class="space-y-1.5">
+        <h3 id="adminConfirmTitle" class="font-display font-extrabold text-lg text-stone-900">Confirm Action</h3>
+        <p id="adminConfirmDesc" class="text-xs sm:text-sm text-stone-600 leading-relaxed"></p>
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" onclick="closeAdminConfirmModal()" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold">
+          Cancel
+        </button>
+        <button type="button" id="adminConfirmProceedBtn" onclick="executePendingAdminConfirm()" class="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow-sm">
+          Confirm
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="pfaToast" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-stone-900 text-white px-4 py-3.5 rounded-2xl shadow-xl border border-stone-700 flex items-center gap-3">
+    <span id="pfaToastIcon" class="text-xl">🐾</span>
+    <div id="pfaToastText" class="text-xs sm:text-sm font-medium flex-1">Saved!</div>
+    <button type="button" onclick="hidePfaToast()" class="text-stone-400 hover:text-white text-xs font-bold">✕</button>
+  </div>
+
+  <!-- Minimal, Non-Repetitive Footer -->
+  <footer class="bg-stone-950 text-stone-400 text-xs py-6 px-4 border-t border-stone-800 mt-auto">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div class="font-semibold text-stone-200">
+        People For Animals Gurugram · Charitable Animal Hospital &amp; Gaushala
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <button type="button" onclick="switchTab('home')" class="hover:text-white">Sponsor an Animal</button>
+        <button type="button" onclick="switchTab('volunteer')" class="hover:text-white">Volunteer With Us</button>
+        <button type="button" onclick="switchTab('about')" class="hover:text-white">About PFA Gurugram</button>
+        <button type="button" onclick="switchTab('visit')" class="hover:text-white">Visit Us</button>
+        <button type="button" onclick="switchTab('admin')" class="text-amber-400 hover:text-amber-300">Admin</button>
+      </div>
+    </div>
+  </footer>
+
+    <!-- Application Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/admin.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
